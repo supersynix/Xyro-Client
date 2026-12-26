@@ -19,13 +19,19 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Build Fabric Mod
+      - name: Extract source
+        run: |
+          unzip -o xyro-yes-source.zip -d source
+
+      - name: Build XYRO
+        working-directory: source
         run: |
           chmod +x gradlew
-          ./gradlew build --stacktrace
+          ./gradlew build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: XYRO-CLIENT-JAR
-          path: build/libs/*.jar
+          path: source/build/libs/*.jar
+
