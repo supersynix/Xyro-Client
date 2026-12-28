@@ -1,12 +1,5 @@
 name: Build XYRO THE KING
 
-on:
-  push:
-  workflow_dispatch:
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout source
