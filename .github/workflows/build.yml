@@ -1,4 +1,4 @@
-name: Build XYRO Client
+name: Build XYRO THE KING
 
 on:
   push:
@@ -20,7 +20,7 @@ jobs:
 
       - name: Extract source
         run: |
-          unzip -o xyro-yes-source.zip -d source
+          unzip -o xyro-the-king-source.zip -d source
 
       - name: Build XYRO
         working-directory: source
@@ -31,6 +31,5 @@ jobs:
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
-          name: XYRO-CLIENT-JAR
+          name: XYRO-THE-KING-JAR
           path: source/build/libs/*.jar
-
